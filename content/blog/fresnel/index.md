@@ -51,6 +51,6 @@ Still to come:
 - `pip install fresnel`, and a "write your own node" guide.
 - A GPU smoke test: everything so far has been run on CPU.
 
-More detail is on the [project page](/website/projects/fresnel/).
+More detail is on the [project page]({{< relref "/projects/fresnel" >}}).
 
 Code: [github.com/Manodeepray/fresnel](https://github.com/Manodeepray/fresnel)

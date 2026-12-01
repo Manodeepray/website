@@ -126,4 +126,4 @@ FRESNEL is also an experiment in AI-assisted development: it's written entirely 
 
 ### GitHub Repository
 
-Code, docs and roadmap: [github.com/Manodeepray/fresnel](https://github.com/Manodeepray/fresnel). There's also a short post on the idea and where it stands now: [FRESNEL: A Visual IDE for Interpretability Experiments](/website/blog/fresnel/).
+Code, docs and roadmap: [github.com/Manodeepray/fresnel](https://github.com/Manodeepray/fresnel). There's also a short post on the idea and where it stands now: [FRESNEL: A Visual IDE for Interpretability Experiments]({{< relref "/blog/fresnel" >}}).
