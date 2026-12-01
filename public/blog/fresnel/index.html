@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>FRESNEL: A Visual IDE for Interpretability Experiments · Manodeep Ray</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<link rel="canonical" href="https://manodeepray.is-a.dev/website/blog/fresnel/">
+
+		<meta name="author" content="Manodeep Ray">
+
+		<link rel="stylesheet" href="https://manodeepray.is-a.dev/website/node_modules/normalize.css/normalize.css">
+		<link rel="stylesheet" href="https://manodeepray.is-a.dev/website/node_modules/firacode/distr/fira_code.css">
+		<link rel="stylesheet" href="https://manodeepray.is-a.dev/website/css/nanum-gothic-coding.css">
+		<link rel="stylesheet" href="https://manodeepray.is-a.dev/website/css/style.css">
+		<script defer data-domain="manodeepray.is-a.dev" src="https://analytics.is-a.dev/js/script.js"></script>
+	</head>
+	<body>
+
+
+<header>
+<h1>光</h1>
+</header>
+
+<div id="main">
+	<nav><a href="https://manodeepray.is-a.dev/">Home</a> &middot;
+	<a href="https://manodeepray.is-a.dev/website/blog">Blog</a> &middot;
+	<a href="https://manodeepray.is-a.dev/website/projects">Projects</a> &middot;
+	<a href="https://manodeepray.is-a.dev/website/publications">Publications</a> &middot;
+	<a rel="me" href="https://manodeepray.is-a.dev/website/about">About</a> &middot;
+	<a rel="me" href="https://github.com/Manodeepray">GitHub</a> &middot;
+	<a rel="me" href="https://www.linkedin.com/in/manodeep-ray-346b3b294/">LinkedIn</a>
+</nav>
+
+
+	<main>
+
+
+<article >
+	<header>
+		<h1>FRESNEL: A Visual IDE for Interpretability Experiments</h1>
+		
+			<time datetime='2026-10-29T12:00:00&#43;05:30'>2026-10-29</time>
+		
+	</header>
+
+	<p><strong>Status: pre-alpha, but the core loop now works.</strong> (Updated 1 Dec 2026, see <a href="#where-it-stands-dec-2026">where it stands</a>.)</p>
+<h3 id="the-problem">The problem</h3>
+<p>Interp research usually means gluing TransformerLens, custom hooks and plotting code together in a notebook, then throwing it away. And the analysis happens after training, when it&rsquo;s too late to act on it.</p>
+<h3 id="the-idea">The idea</h3>
+<p>FRESNEL lets you wire an experiment on a node canvas, run it, watch it live, pause mid-training, inspect the model and resume.</p>
+<p>Three design rules:</p>
+<ul>
+<li><strong>Nodes are thin wrappers over real library functions.</strong> <code>import fresnel</code> works without the canvas.</li>
+<li><strong>The graph compiles to readable Python, and that&rsquo;s the only way it runs.</strong> &ldquo;Eject&rdquo; just shows you the script that already ran.</li>
+<li><strong>Training is a long-lived streaming node.</strong> Interp tools subscribe to its step events, so a run with no observers pays no overhead.</li>
+</ul>
+<h3 id="where-it-stands-dec-2026">Where it stands (Dec 2026)</h3>
+<p>The original plan was Phase 0 (the graph and node contract), then six working nodes, live streaming and storage. Those are done, and so is the canvas. You can now build a graph, run it, pause it, look inside it and resume it, all from the browser.</p>
+<p><img src="canvas-paused.png" alt="An SFT graph on the canvas, paused mid-run, with live metrics in the side panel"></p>
+<p>Pause writes a checkpoint first, so a paused run can be opened in the Inspector straight away. <strong>Eject</strong> shows the plain Python script the run actually executed:</p>
+<p><img src="eject.png" alt="Eject: the generated script behind the run"></p>
+<p>The Inspector opens any checkpoint and has five views: logit and tuned lens, attention heads, activation patching, linear directions, and weight statistics (including ΔW between two checkpoints).</p>
+<p><img src="inspector-lens.png" alt="Inspector, lens view: what each layer predicts, on a GRPO checkpoint of the arithmetic model"></p>
+<p>The Runs tab puts every run in one table, with overlaid curves, config diffs and lineage (which run started from which checkpoint).</p>
+<p><img src="runs-compare.png" alt="Runs tab: comparing runs on one chart, with lineage and a config diff"></p>
+<p>Also working:</p>
+<ul>
+<li><strong>Trainers:</strong> SFT, DPO and GRPO, on nanoGPT and a small arithmetic task.</li>
+<li><strong>Agent tab:</strong> a chat agent that edits graphs and launches runs through the same tools a person uses. It works with any OpenAI-compatible API.</li>
+<li><strong>Weight-space programming (v0):</strong> edit a model&rsquo;s weights with a short program instead of training, then measure ΔW and score the result on held-out data.</li>
+</ul>
+<p>Still to come:</p>
+<ul>
+<li>A Hugging Face GPT-2 adapter for the Inspector.</li>
+<li>Real TRL trainers behind the same node contract.</li>
+<li><code>pip install fresnel</code>, and a &ldquo;write your own node&rdquo; guide.</li>
+<li>A GPU smoke test: everything so far has been run on CPU.</li>
+</ul>
+<p>More detail is on the <a href="/website/projects/fresnel/">project page</a>.</p>
+<p>Code: <a href="https://github.com/Manodeepray/fresnel">github.com/Manodeepray/fresnel</a></p>
+
+
+	
+</article>
+
+	</main>
+
+	<footer>
+		© 2026 Manodeep Ray
+		<a rel="license" href="http://creativecommons.org/licenses/by/3.0/us/"><img alt="Creative Commons License" src="https://i.creativecommons.org/l/by/3.0/us/80x15.png"></a>
+	</footer>
+</div>
+
+	</body>
+</html>
+
+
