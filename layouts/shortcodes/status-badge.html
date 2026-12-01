@@ -1,0 +1,5 @@
+{{- /* Usage: {{< status-badge version="v0.1" label="Under development" >}}Optional note{{< /status-badge >}} */ -}}
+<div style="border:2px solid #f200b7;background:rgba(242,0,183,0.08);border-radius:6px;padding:10px 14px;margin:0 0 1.5em;">
+  <span style="display:inline-block;background:#930d72;color:#fff;font-weight:bold;padding:2px 10px;border-radius:4px;margin-right:8px;">{{ .Get "version" }}</span><strong>{{ .Get "label" }}</strong>
+  {{- with .Inner }}<div style="margin-top:6px;font-size:0.9em;">{{ . | markdownify }}</div>{{ end }}
+</div>
