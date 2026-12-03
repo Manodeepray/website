@@ -6,7 +6,7 @@ tags = ["interpretability", "alignment"]
 status = "partial"
 +++
 
-After working on [TRACE](/website/publications/trace/), I wanted to see what it actually changes inside the model. TRACE realigns an LLM to a new policy by sorting old preference pairs into three bins (inversion, suppression, retention) and training on each bin differently. If that works, the bins should pull apart in activation space.
+After working on [TRACE]({{< relref "/publications/trace" >}}), I wanted to see what it actually changes inside the model. TRACE realigns an LLM to a new policy by sorting old preference pairs into three bins (inversion, suppression, retention) and training on each bin differently. If that works, the bins should pull apart in activation space.
 
 I extracted last-token residual-stream activations at every layer for 300 samples per subgroup (Punish / Invert / Retain × chosen / rejected). I did this for four checkpoints of Qwen2.5-7B and Llama-3.1-8B: base, initial DPO, TRACE and DPO trained on gold re-annotated data.
 
