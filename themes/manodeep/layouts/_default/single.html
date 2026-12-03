@@ -6,9 +6,13 @@
 		{{ if not .Date.IsZero }}
 			<time datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'>{{- .Date.Format "2006-01-02" -}}</time>
 		{{ end }}
+		{{- partial "status.html" . }}
+		{{- partial "tags.html" . }}
 	</header>
 
 	{{ .Content }}
+
+	{{ partial "cite.html" . }}
 
 	{{ if eq .Params.lang "en" }}
 	<footer>

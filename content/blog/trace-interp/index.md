@@ -2,6 +2,8 @@
 title = 'Do the TRACE Policy Bins Separate Inside the Model?'
 date = 2026-11-08T12:00:00+05:30
 draft = false
+tags = ["interpretability", "alignment"]
+status = "partial"
 +++
 
 After working on [TRACE](/website/publications/trace/), I wanted to see what it actually changes inside the model. TRACE realigns an LLM to a new policy by sorting old preference pairs into three bins (inversion, suppression, retention) and training on each bin differently. If that works, the bins should pull apart in activation space.

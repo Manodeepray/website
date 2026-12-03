@@ -2,6 +2,8 @@
 title = "FRESNEL: A Visual IDE for Interpretability Experiments"
 date = 2026-10-29T12:00:00+05:30
 draft = false
+tags = ["interpretability", "tooling"]
+status = "in-progress"
 +++
 
 **Status: v0.1, under development. The core loop now works.** (Updated 1 Dec 2026, see [where it stands](#where-it-stands-dec-2026).)

@@ -1,2 +1,38 @@
+<script>
+(function () {
+	// Light/dark toggle. With nothing saved, the site follows the system setting.
+	var btn = document.getElementById("theme-toggle");
+	if (btn) {
+		btn.addEventListener("click", function () {
+			var root = document.documentElement;
+			var current = root.dataset.theme ||
+				(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+			var next = current === "dark" ? "light" : "dark";
+			root.dataset.theme = next;
+			try { localStorage.setItem("theme", next); } catch (e) {}
+		});
+	}
+
+	// Copy button on every code block.
+	if (!navigator.clipboard) return;
+	document.querySelectorAll("article pre").forEach(function (pre) {
+		var wrap = document.createElement("div");
+		wrap.className = "code-wrap";
+		pre.parentNode.insertBefore(wrap, pre);
+		wrap.appendChild(pre);
+		var b = document.createElement("button");
+		b.type = "button";
+		b.className = "copy-btn";
+		b.textContent = "copy";
+		b.addEventListener("click", function () {
+			navigator.clipboard.writeText(pre.innerText.replace(/\n$/, "")).then(function () {
+				b.textContent = "copied";
+				setTimeout(function () { b.textContent = "copy"; }, 1500);
+			});
+		});
+		wrap.appendChild(b);
+	});
+})();
+</script>
 	</body>
 </html>

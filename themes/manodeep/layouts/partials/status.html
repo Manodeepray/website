@@ -1,0 +1,6 @@
+{{- /* Research status label. Set `status` in front matter to one of the keys below. */ -}}
+{{- $labels := dict "planned" "planned" "in-progress" "in progress" "partial" "partial results" "done" "done" "failed" "failed" -}}
+{{- with .Params.status -}}
+	{{- $label := index $labels . | default . -}}
+	<span class="status status-{{ . | urlize }}" title="Status: {{ $label }}">{{ $label }}</span>
+{{- end -}}

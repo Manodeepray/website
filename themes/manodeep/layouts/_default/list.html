@@ -8,23 +8,39 @@
 
 <h1>{{ .Title }}</h1>
 
-<div class="article-list">
+{{ if eq .Kind "taxonomy" }}
+	{{- /* e.g. /tags/: every tag with its post count */}}
+	<ul class="term-list">
+		{{ range .Data.Terms.ByCount }}
+		<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a> <span class="muted">({{ .Count }})</span></li>
+		{{ end }}
+	</ul>
+{{ else }}
+	{{ with .Content }}<div class="intro">{{ . }}</div>{{ end }}
 
-	{{ range .Paginator.Pages }}
-	<article>
-		<header {{ if .Params.lang }}lang="{{- .Params.lang -}}"{{ end }}>
-			<time datetime="{{ .Date.Format "02-01-2006T15:04:05Z07:00" }}">{{- .Date.Format "02/01/2006" -}}</time>
-			<h3>
-				<a href="{{ .Permalink }}">{{- .Title -}}</a>
-				{{ if and .Params.lang (ne .Site.Language.Lang .Params.lang) }}
-					<small>[{{ .Params.lang }}]</small>
-				{{ end }}
-			</h3>
-		</header>
-	</article>
-	{{ end }}
-</div>
-
-<!-- TODO: pagination -->
+	{{- /* Every page, grouped by year (no pagination, so nothing is hidden) */}}
+	<div class="article-list">
+		{{ range .Pages.GroupByDate "2006" }}
+		<h2 class="year">{{ .Key }}</h2>
+		{{ range .Pages }}
+		<article>
+			<header {{ if .Params.lang }}lang="{{- .Params.lang -}}"{{ end }}>
+				<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{- .Date.Format "02/01/2006" -}}</time>
+				<div>
+					<h3>
+						<a href="{{ .RelPermalink }}">{{- .Title -}}</a>
+						{{ if and .Params.lang (ne .Site.Language.Lang .Params.lang) }}
+							<small>[{{ .Params.lang }}]</small>
+						{{ end }}
+						{{- partial "status.html" . }}
+					</h3>
+					{{ partial "tags.html" . }}
+				</div>
+			</header>
+		</article>
+		{{ end }}
+		{{ end }}
+	</div>
+{{ end }}
 
 {{ partial "footer.html" . }}

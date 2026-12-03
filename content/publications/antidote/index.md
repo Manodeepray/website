@@ -3,6 +3,22 @@ title = 'AntiDote: Bi-level Adversarial Training for Tamper-Resistant LLMs'
 aliases = ['/projects/antidote/']
 date = 2025-10-28T17:26:23+05:30
 draft = false
+tags = ["safety", "fine-tuning"]
+links = [
+  { name = "arXiv", url = "https://arxiv.org/abs/2509.08000" },
+  { name = "PDF", url = "https://arxiv.org/pdf/2509.08000" },
+]
+bibtex = '''
+@misc{sanyal2025antidotebileveladversarialtraining,
+      title={AntiDote: Bi-level Adversarial Training for Tamper-Resistant LLMs},
+      author={Debdeep Sanyal and Manodeep Ray and Murari Mandal},
+      year={2025},
+      eprint={2509.08000},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2509.08000},
+}
+'''
 +++
 
 ### antidote

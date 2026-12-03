@@ -2,6 +2,7 @@
 title = 'FRESNEL'
 date = 2026-12-01T00:00:00+05:30
 draft = false
+tags = ["interpretability", "tooling"]
 +++
 
 {{< status-badge version="v0.1" label="Under development" >}}The core loop (canvas → run → watch → pause → inspect → resume) works end to end on small models on CPU, and loading Qwen2.5-0.5B onto the GPU works in testing. Expect rough edges and breaking changes.{{< /status-badge >}}

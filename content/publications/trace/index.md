@@ -3,6 +3,23 @@ title = 'TRACE: The Realignment Problem'
 aliases = ['/projects/trace/']
 date = 2026-10-21T12:00:00+05:30
 draft = false
+tags = ["alignment", "fine-tuning"]
+links = [
+  { name = "arXiv", url = "https://arxiv.org/abs/2511.02623" },
+  { name = "PDF", url = "https://arxiv.org/pdf/2511.02623" },
+  { name = "Project page & code", url = "https://respailab.github.io/TRACE" },
+]
+bibtex = '''
+@misc{sharma2026realignmentproblemrightwrong,
+      title={The Realignment Problem: When Right becomes Wrong in LLMs},
+      author={Aakash Sen Sharma and Debdeep Sanyal and Manodeep Ray and Vivek Srivastava and Shirish Karande and Murari Mandal},
+      year={2026},
+      eprint={2511.02623},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2511.02623},
+}
+'''
 +++
 
 ### TRACE: The Realignment Problem — When Right Becomes Wrong in LLMs
@@ -14,8 +31,3 @@ That's what **TRACE** (*Triage and Re-align by Alignment Conflict Evaluation*) d
 I'm a co-author on this one. My main work was the **experiments** and the **rebuttal**. On the experiments side, that meant running and debugging the training and evaluation pipelines across the different model families and benchmarks, and making sure the comparisons were fair and the numbers held up. The rebuttal was its own experience. Reviewers asked hard questions, and answering them usually meant running new experiments and ablations on a tight deadline, then explaining the results clearly. I learned a lot about how a paper gets defended, not just how it gets written.
 
 I also ran a small interpretability follow-up on my own, looking at whether the triage bins separate in the model's activations: [read it on the blog](/website/blog/trace-interp/).
-
----
-
-- Paper: [arXiv:2511.02623](https://arxiv.org/abs/2511.02623)
-- Project page & code: [respailab.github.io/TRACE](https://respailab.github.io/TRACE)

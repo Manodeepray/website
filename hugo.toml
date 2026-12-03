@@ -1,7 +1,21 @@
 baseURL = 'https://manodeepray.is-a.dev/website'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Manodeep Ray'
 theme = 'manodeep'
 
+[params]
+  description = 'Manodeep Ray: AI safety and interpretability research, projects and notes.'
+
 [params.author]
   name = 'Manodeep Ray'
+
+# Only tags (no categories)
+[taxonomies]
+  tag = 'tags'
+
+# Maths: $…$ or \(…\) inline, $$…$$ or \[…\] for display. Rendered with KaTeX at build time.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

@@ -1,0 +1,14 @@
+{{- /* Links and BibTeX for a paper. Front matter: `links` (array of {name, url}) and `bibtex`. */ -}}
+{{- if or .Params.bibtex .Params.links -}}
+<section class="cite">
+	<h3>Paper &amp; citation</h3>
+	{{- with .Params.links }}
+	<p class="links">
+		{{- range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end -}}
+	</p>
+	{{- end }}
+	{{- with .Params.bibtex }}
+	<pre><code>{{ trim . "\n" }}</code></pre>
+	{{- end }}
+</section>
+{{- end -}}

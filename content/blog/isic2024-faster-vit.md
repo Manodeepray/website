@@ -2,6 +2,7 @@
 title = 'Faster-Vit Architecture'
 date = 2024-09-05T20:33:07+05:30
 draft = false
+tags = ["computer-vision"]
 +++
 
 # Exploring Vision Transformers for Skin Cancer Classification: A Deep Learning Journey

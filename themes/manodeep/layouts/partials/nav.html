@@ -1,9 +1,11 @@
 <nav>
-	{{- if not .IsHome }}<a href="https://manodeepray.is-a.dev/">Home</a> &middot;{{ end }}
-	<a href="{{ .Site.BaseURL }}blog">Blog</a> &middot;
-	<a href="{{ .Site.BaseURL }}projects">Projects</a> &middot;
-	<a href="{{ .Site.BaseURL }}publications">Publications</a> &middot;
-	<a rel="me" href="{{ .Site.BaseURL }}about">About</a> &middot;
+	{{- if not .IsHome }}<a href="{{ site.Home.RelPermalink }}">Home</a> &middot;{{ end }}
+	<a href="{{ "blog/" | relURL }}">Blog</a> &middot;
+	<a href="{{ "projects/" | relURL }}">Projects</a> &middot;
+	<a href="{{ "publications/" | relURL }}">Publications</a> &middot;
+	<a href="{{ "tags/" | relURL }}">Tags</a> &middot;
+	<a rel="me" href="{{ "about/" | relURL }}">About</a> &middot;
 	<a rel="me" href="https://github.com/Manodeepray">GitHub</a> &middot;
-	<a rel="me" href="https://www.linkedin.com/in/manodeep-ray-346b3b294/">LinkedIn</a>
+	<a rel="me" href="https://www.linkedin.com/in/manodeep-ray-346b3b294/">LinkedIn</a> &middot;
+	<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">◐</button>
 </nav>
